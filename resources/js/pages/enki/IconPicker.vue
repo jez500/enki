@@ -35,8 +35,8 @@ import {
     Workflow,
     Brain,
     Clipboard,
-} from 'lucide-vue-next';
-import type { LucideIcon } from 'lucide-vue-next';
+} from '@lucide/vue';
+import type { LucideIcon } from '@lucide/vue';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
 const ICONS: { name: string; component: LucideIcon }[] = [

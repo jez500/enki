@@ -24,8 +24,7 @@ const form = reactive({
     summary: props.skill?.summary ?? '',
     tags: props.skill?.tags?.join(', ') ?? '',
     visibility: (props.skill?.isPrivate ? 'private' : 'public') as
-        | 'public'
-        | 'private',
+        'public' | 'private',
 });
 
 const archiveFile = ref<File | null>(null);

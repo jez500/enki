@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router, useForm } from '@inertiajs/vue3';
-import * as LucideIcons from 'lucide-vue-next';
+import * as LucideIcons from '@lucide/vue';
 import { ref } from 'vue';
 import EnkiAdminLayout from '@/layouts/EnkiAdminLayout.vue';
 import IconPicker from '@/pages/enki/IconPicker.vue';

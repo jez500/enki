@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- PHP 8.3+
-- Node.js 20+
+- PHP 8.4+ (production runs 8.6)
+- Node.js 22+
 - Composer 2
 
 ## Setup
@@ -35,12 +35,12 @@ php artisan test --compact --filter=SkillTest
 
 | Layer | Technology |
 |---|---|
-| Backend | Laravel 13, PHP 8.3 |
+| Backend | Laravel 13, PHP 8.6 |
 | Frontend | Vue 3, Inertia.js v3, Tailwind CSS v4 |
 | Database | SQLite (default), MySQL / MariaDB |
 | Auth | Laravel Fortify, Laravel Socialite (Google) |
-| Testing | Pest v4 |
-| Container | PHP 8.3-FPM, Nginx, Supervisor |
+| Testing | Pest v5 |
+| Container | PHP 8.6-FPM, Nginx, Supervisor |
 
 ## Docker base images
 
