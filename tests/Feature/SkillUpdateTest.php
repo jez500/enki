@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Activitylog\Models\Activity;
 
 beforeEach(function (): void {
     Storage::fake('skill_data');
@@ -135,4 +136,31 @@ test("canEdit flag is true for admin viewing other user's skill", function (): v
         ->get('/enki')
         ->assertOk()
         ->assertInertia(fn ($page) => $page->where('selectedSkill.canEdit', true));
+});
+
+test('updating a skill records the change in the activity log', function (): void {
+    $user = User::factory()->create(['name' => 'Editor']);
+    Category::factory()->create(['slug' => 'writing', 'label' => 'Writing']);
+    $skill = Skill::factory()->create([
+        'created_by_user_id' => $user->id,
+        'name' => 'Old Name',
+        'visibility' => 'public',
+    ]);
+
+    $this->travel(1)->minutes();
+
+    $this->actingAs($user)
+        ->postJson('/enki/skills/'.$skill->slug, [
+            'name' => 'New Name',
+            'category' => 'writing',
+            'visibility' => 'public',
+        ])
+        ->assertOk()
+        ->assertJsonPath('activityLog.0.event', 'updated')
+        ->assertJsonPath('activityLog.0.causer', 'Editor');
+
+    $activity = Activity::forSubject($skill)->where('event', 'updated')->sole();
+
+    expect($activity->attribute_changes->get('attributes'))->toMatchArray(['name' => 'New Name'])
+        ->and($activity->attribute_changes->get('old'))->toMatchArray(['name' => 'Old Name']);
 });

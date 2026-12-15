@@ -25,14 +25,14 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.6'
           tools: composer:v2
           coverage: none
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
           cache: 'npm'
 
       - name: Install Node dependencies
@@ -57,7 +57,8 @@ jobs:
         run: composer run ci:check
 
   browser-tests:
-    # Playwright 1.60 cannot install Chromium on Ubuntu 26.04 (ubuntu-latest).
+    # Playwright 1.60 could not install Chromium on Ubuntu 26.04 (ubuntu-latest).
+    # This was not re-checked with Playwright 1.65.
     runs-on: ubuntu-24.04
 
     steps:
@@ -67,14 +68,14 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.6'
           tools: composer:v2
           coverage: none
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
           cache: 'npm'
 
       - name: Install Node dependencies
